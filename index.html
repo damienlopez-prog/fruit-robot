@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teach the Fruit Robot</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="side-bar"></div>
+
+    <main class="page">
+      <header>
+        <h1>Teach the robot to sort fruit</h1>
+        <p class="lead">
+          The robot starts out knowing nothing. Tell it whether each apple is
+          ripe, and it learns the pattern from your examples. Nobody writes it a
+          rule.
+        </p>
+      </header>
+
+      <!-- Extra controls for the demo -->
+      <div class="tools">
+        <button id="bBan">Show it a banana</button>
+        <button id="bDim">Dim the lights</button>
+        <button id="bReset">Start over</button>
+        <span class="keys"
+          >Keys: R ripe · U unripe · N skip · B banana · D dim</span
+        >
+      </div>
+
+      <div class="split">
+        <!-- Left column: the fruit and the robot's guess -->
+        <section class="col col-belt">
+          <h2>On the belt</h2>
+          <div class="stage" id="stage">
+            <div id="fruitBox"></div>
+            <div class="belt"></div>
+          </div>
+
+          <div aria-live="polite">
+            <p class="say" id="say"></p>
+            <p class="why" id="why"></p>
+          </div>
+
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-label">Ripe</span>
+              <div class="track">
+                <div class="fill fill-ripe" id="fR"></div>
+              </div>
+              <span class="num" id="nR">–</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label">Unripe</span>
+              <div class="track">
+                <div class="fill fill-unripe" id="fU"></div>
+              </div>
+              <span class="num" id="nU">–</span>
+            </div>
+          </div>
+
+          <p class="ask">Is it actually ripe? Teach the robot:</p>
+          <div class="answer-row">
+            <button class="ripe" id="bRipe">Ripe</button>
+            <button class="unripe" id="bUnripe">Unripe</button>
+            <button id="bSkip">Skip</button>
+          </div>
+          <p class="feedback" id="fb" aria-live="polite"></p>
+        </section>
+
+        <!-- Right column: a chart of everything it has learned -->
+        <section class="col col-learned">
+          <h2>What it has learned</h2>
+          <p class="stats">
+            Examples learned <b id="sN">0</b> Last 5 guesses right
+            <b id="sA">–</b>
+          </p>
+          <div class="chart" id="fig">
+            <svg
+              id="plot"
+              role="img"
+              aria-label="Chart of the examples the robot has learned, by color and size"
+            ></svg>
+          </div>
+          <div class="legend">
+            <span><i class="dot dot-ripe"></i>Taught ripe</span>
+            <span><i class="dot dot-unripe"></i>Taught unripe</span>
+            <span><i class="dot dot-current"></i>Fruit on the belt</span>
+            <span>Shading = what the robot would guess there</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

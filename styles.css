@@ -1,0 +1,406 @@
+/* Colors and fonts match my "AI in Robotics" slides:
+   blue side bar, Montserrat headings, Arial text, orange for highlights. */
+   :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fafbfc, #111827);
+    --ink: light-dark(#1f2937, #f3f4f6);
+    --muted: light-dark(#4b5563, #9ca3af);
+    --blue: light-dark(#1d5fa8, #7fb0e8);
+    --soft: light-dark(#edf2f8, #1c2a3d);
+    --rule: light-dark(#b9c7d8, #334155);
+    --ripe: #c2410c;
+    --unripe: #4d7c0f;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      18px/1.5 Arial,
+      Helvetica,
+      sans-serif;
+    overflow-x: clip;
+  }
+  
+  p {
+    margin: 0;
+  }
+  
+  /* ---------- Page layout ---------- */
+  
+  /* Blue bar down the left edge, same as the slides */
+  .side-bar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 14px;
+    background: #1d5fa8;
+  }
+  
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 32px 40px 56px;
+  }
+  
+  h1 {
+    margin: 0 0 8px;
+    font:
+      800 clamp(28px, 3.4vw, 44px) / 1.1 Montserrat,
+      Arial,
+      sans-serif;
+    color: var(--blue);
+  }
+  
+  h2 {
+    margin: 0 0 12px;
+    font:
+      700 21px/1.2 Montserrat,
+      Arial,
+      sans-serif;
+  }
+  
+  .lead {
+    max-width: 64ch;
+    margin-bottom: 18px;
+    color: var(--muted);
+  }
+  
+  /* Row of extra controls under the title */
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--rule);
+  }
+  
+  .keys {
+    margin-left: auto;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  
+  /* Two columns side by side, split by a thin line */
+  .split {
+    display: flex;
+    gap: 40px;
+  }
+  
+  .col-belt {
+    flex: 5 1 0;
+  }
+  
+  .col-learned {
+    flex: 6 1 0;
+    padding-left: 40px;
+    border-left: 2px solid var(--rule);
+  }
+  
+  /* ---------- Left column: the belt ---------- */
+  
+  .stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 210px;
+    overflow: hidden;
+    background: var(--soft);
+    border-radius: 12px;
+    transition: filter 0.4s;
+  }
+  
+  /* Only changes what the audience sees; the robot's change is in script.js */
+  .stage.dim {
+    filter: brightness(0.4) saturate(0.6);
+  }
+  
+  .belt {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 22px;
+    background: repeating-linear-gradient(
+      90deg,
+      #8a9ab0 0 20px,
+      #6f7f96 20px 40px
+    );
+  }
+  
+  .fruit {
+    width: 190px;
+    height: 190px;
+    margin-bottom: 18px;
+  }
+  
+  /* New fruit slides in from the right */
+  .fruit.in {
+    animation: slide 0.45s ease-out;
+  }
+  
+  @keyframes slide {
+    from {
+      transform: translateX(300px);
+    }
+    to {
+      transform: none;
+    }
+  }
+  
+  .say {
+    margin-top: 14px;
+    font:
+      700 22px/1.25 Montserrat,
+      Arial,
+      sans-serif;
+  }
+  
+  .why {
+    min-height: 48px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  
+  /* Confidence bars: label, bar, percent in one row */
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0 16px;
+  }
+  
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+  }
+  
+  .bar-label {
+    flex: 0 0 68px;
+  }
+  
+  .track {
+    flex: 1;
+    height: 14px;
+    overflow: hidden;
+    background: var(--soft);
+    border-radius: 7px;
+  }
+  
+  .fill {
+    width: 0;
+    height: 100%;
+    transition: width 0.35s;
+  }
+  
+  .fill-ripe {
+    background: var(--ripe);
+  }
+  .fill-unripe {
+    background: var(--unripe);
+  }
+  
+  .num {
+    flex: 0 0 46px;
+    text-align: right;
+  }
+  
+  .ask {
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  
+  .answer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* ---------- Buttons ---------- */
+  
+  button {
+    min-height: 46px;
+    padding: 0 18px;
+    font:
+      700 17px Arial,
+      sans-serif;
+    color: var(--blue);
+    background: transparent;
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  button:focus-visible {
+    outline: 3px solid var(--ripe);
+    outline-offset: 2px;
+  }
+  
+  button.ripe {
+    color: #fff;
+    background: var(--ripe);
+    border-color: var(--ripe);
+  }
+  
+  button.unripe {
+    color: #fff;
+    background: var(--unripe);
+    border-color: var(--unripe);
+  }
+  
+  .feedback {
+    min-height: 26px;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+  
+  .ok {
+    color: var(--unripe);
+  }
+  .no {
+    color: var(--ripe);
+  }
+  
+  /* ---------- Right column: the chart ---------- */
+  
+  .stats {
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  
+  .stats b {
+    margin-right: 18px;
+    white-space: nowrap;
+    font-size: 19px;
+    color: var(--ink);
+  }
+  
+  /* The SVG fills this box; script.js draws it at the real size */
+  .chart {
+    position: relative;
+    height: 320px;
+  }
+  
+  .chart svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  
+  .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    border-radius: 50%;
+  }
+  
+  .dot-ripe {
+    background: var(--ripe);
+  }
+  .dot-unripe {
+    background: var(--unripe);
+  }
+  .dot-current {
+    border: 2px dashed var(--blue);
+  }
+  
+  /* ---------- Responsive ---------- */
+  
+  /* Tablets and small laptops: stack the two columns */
+  @media (max-width: 860px) {
+    .page {
+      padding-left: 36px;
+    }
+  
+    .split {
+      flex-direction: column;
+      gap: 24px;
+    }
+  
+    .col-learned {
+      padding-top: 22px;
+      padding-left: 0;
+      border-top: 2px solid var(--rule);
+      border-left: 0;
+    }
+  
+    .keys {
+      margin-left: 0;
+    }
+  }
+  
+  /* Phones: smaller pieces, full-width buttons, no keyboard hint */
+  @media (max-width: 480px) {
+    .side-bar {
+      width: 8px;
+    }
+  
+    .page {
+      padding: 20px 16px 32px 24px;
+    }
+  
+    .keys {
+      display: none;
+    }
+  
+    .tools button,
+    .answer-row button {
+      flex: 1 1 auto;
+    }
+  
+    .stage {
+      height: 170px;
+    }
+  
+    .fruit {
+      width: 150px;
+      height: 150px;
+    }
+  
+    .chart {
+      height: 260px;
+    }
+  }
+  
+  /* Turn off the motion for people who ask for less */
+  @media (prefers-reduced-motion: reduce) {
+    .fruit.in {
+      animation: none;
+    }
+  
+    .fill,
+    .stage {
+      transition: none;
+    }
+  }
